@@ -24,7 +24,7 @@ body:
     attributes:
       label: Version or commit
       description: Control solution version or commit SHA.
-      placeholder: 0.1.0 or commit SHA
+      placeholder: 0.2.0 or commit SHA
     validations:
       required: true
 

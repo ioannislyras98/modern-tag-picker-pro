@@ -1,0 +1,84 @@
+Θέλω να λειτουργήσεις ως έμπειρος Product Owner / Business Analyst για Microsoft Power Platform και να μου προτείνεις ένα ολοκληρωμένο user story για την παρακάτω λειτουργία που αναπτύσσω ήδη.
+
+Στοιχεία εφαρμογής που μπορώ να συμπληρώσω:
+- Όνομα εφαρμογής: [ΟΝΟΜΑ MODEL-DRIVEN APP]
+- Dataverse table στο οποίο θα χρησιμοποιούνται τα tags: [ΛΟΓΙΚΟ Ή DISPLAY NAME ΤΟΥ TABLE]
+- Βασικός ρόλος χρήστη: [Π.Χ. AGENT, PROJECT MANAGER, BACK-OFFICE USER]
+- Επιχειρησιακός σκοπός των tags: [Π.Χ. ΚΑΤΗΓΟΡΙΟΠΟΙΗΣΗ, ΠΡΟΤΕΡΑΙΟΤΗΤΑ, ΑΝΑΖΗΤΗΣΗ, REPORTING]
+
+Τι έχουμε ήδη υλοποιήσει
+
+Έχουμε δημιουργήσει το Modern Tag Picker Pro, ένα production-oriented Power Apps Component Framework (PCF) field control για model-driven Power Apps. Η εμπειρία χρήσης είναι παρόμοια με τα tags στα Azure DevOps Work Items.
+
+Ο χρήστης μπορεί:
+- να βλέπει τα επιλεγμένα tags ως χρωματιστά chips,
+- να ανοίγει searchable dropdown με υπάρχοντα tags,
+- να φιλτράρει τα tags πληκτρολογώντας κείμενο,
+- να επιλέγει υπάρχον tag με ποντίκι ή πληκτρολόγιο,
+- να δημιουργεί νέο tag γράφοντας το όνομα και πατώντας Enter, όταν το allowCreate είναι ενεργό,
+- να αφαιρεί tag πατώντας το X επάνω στο chip,
+- να αφαιρεί το τελευταίο tag με Backspace όταν το input είναι κενό,
+- να χρησιμοποιεί Arrow Up/Down, Enter, Escape και Tab χωρίς keyboard trap,
+- να βλέπει validation, loading, empty, disabled και read-only states.
+
+Κανόνες λειτουργίας
+
+- Δεν επιτρέπονται κενά ή διπλότυπα tags, ανεξάρτητα από πεζά/κεφαλαία.
+- Γίνεται trim και κανονικοποίηση επαναλαμβανόμενων κενών.
+- Υπάρχουν ρυθμιζόμενα όρια για μέγιστο αριθμό tags και μέγιστο μήκος ονόματος.
+- Τα χρώματα ελέγχονται και το κείμενο του chip διατηρεί αναγνώσιμη αντίθεση.
+- Σε read-only ή disabled form δεν εμφανίζονται input και X και δεν επιτρέπεται αλλαγή.
+- Το control υποστηρίζει προσβασιμότητα με combobox/listbox semantics, ARIA attributes, focus indicators και screen-reader announcements.
+
+Dataverse Relational Mode
+
+- Υπάρχει κοινόχρηστο Tag catalog table, π.χ. il_tag.
+- Κάθε tag έχει Name, Normalized Name, Color και μοναδικό ID.
+- Υπάρχει target-specific Tag Assignment table που συνδέει ένα record με ένα Tag.
+- Το dropdown αναζητά ενεργά tags από το Dataverse μέσω PCF context.webAPI.
+- Η επιλογή υπάρχοντος tag δημιουργεί Assignment row.
+- Η δημιουργία νέου tag δημιουργεί πρώτα Tag row και μετά Assignment row.
+- Το X διαγράφει μόνο το Assignment του συγκεκριμένου record και ποτέ το κοινόχρηστο Tag.
+- Alternate keys αποτρέπουν διπλότυπα Tag και Assignment records σε ταυτόχρονες ενέργειες.
+- Σε νέο record χωρίς αποθηκευμένο GUID, η διαχείριση relational tags απενεργοποιείται και εμφανίζεται μήνυμα ότι πρέπει πρώτα να αποθηκευτεί το record.
+- Οι relational αλλαγές γράφονται άμεσα στο Dataverse και δεν αναιρούνται αν ο χρήστης ακυρώσει αργότερα τη φόρμα.
+- Τα Dataverse permissions καθορίζουν αν ο χρήστης μπορεί να διαβάσει tags, να δημιουργήσει tag ή να προσθέσει/διαγράψει assignments.
+
+Text Mode και migration
+
+- Υπάρχει συμβατό Text Mode που αποθηκεύει tags ως JSON σε Multiline Text column.
+- Υποστηρίζονται παλαιότερες comma-separated τιμές χωρίς αυτόματη καταστροφή των δεδομένων.
+- Η μετάβαση σε Relational Mode δεν γίνεται αυτόματα.
+- Όταν επιτρέπεται, εμφανίζεται ξεκάθαρη ενέργεια Migrate N tags.
+- Η αρχική text τιμή διατηρείται για rollback/audit και δεν διαγράφεται από το migration.
+- Malformed text values δεν μεταφέρονται αυτόματα.
+
+Ζητούμενο
+
+Με βάση τα παραπάνω και τα στοιχεία της εφαρμογής, δημιούργησε:
+
+1. Έναν σύντομο και σαφή τίτλο για το κύριο user story.
+2. Το user story στη μορφή:
+   «Ως [ρόλος], θέλω [ανάγκη/ενέργεια], ώστε [επιχειρησιακή αξία]».
+3. Σύντομο business context και αναμενόμενη επιχειρησιακή αξία.
+4. Scope και out of scope, χωρίς να παρουσιάσεις ήδη υλοποιημένες λειτουργίες ως μελλοντικές.
+5. Acceptance criteria σε μορφή Given / When / Then που να καλύπτουν τουλάχιστον:
+   - εμφάνιση ήδη επιλεγμένων tags,
+   - αναζήτηση και επιλογή υπάρχοντος tag,
+   - δημιουργία νέου tag όταν επιτρέπεται,
+   - συμπεριφορά όταν η δημιουργία δεν επιτρέπεται,
+   - αφαίρεση με X και Backspace,
+   - αποτροπή duplicates,
+   - μέγιστα όρια,
+   - read-only/disabled κατάσταση,
+   - νέο μη αποθηκευμένο record,
+   - ανεπαρκή Dataverse permissions ή Web API failure,
+   - keyboard navigation και accessibility,
+   - άμεση αποθήκευση των relational αλλαγών,
+   - ασφαλές και ρητό migration από Text Mode.
+6. Edge cases και αρνητικά test scenarios.
+7. Definition of Done που να περιλαμβάνει functional, accessibility, security και model-driven app validation.
+8. Προτεινόμενα test cases υψηλής προτεραιότητας.
+9. Τυχόν ερωτήσεις που πρέπει να απαντήσει ο Product Owner πριν θεωρηθεί το story έτοιμο για sprint.
+
+Αν το κύριο user story είναι πολύ μεγάλο για ένα sprint, χαρακτήρισέ το ως Epic και χώρισέ το σε μικρότερα user stories με προτεινόμενη σειρά υλοποίησης. Ξεχώρισε καθαρά όσα είναι ήδη υλοποιημένα από πιθανές νέες επιχειρησιακές απαιτήσεις. Μην προτείνεις αλλαγή τεχνολογίας και μην αντικαταστήσεις το PCF/Dataverse architecture χωρίς συγκεκριμένο επιχειρησιακό λόγο.

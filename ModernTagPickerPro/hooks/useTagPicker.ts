@@ -19,6 +19,8 @@ export interface UseTagPickerOptions {
     readonly externalTags: readonly Tag[];
     readonly externalRevision: number;
     readonly suggestions: readonly Tag[];
+    readonly suggestionsLoading?: boolean;
+    readonly onSearchQueryChange?: (query: string) => void;
     readonly configuration: TagPickerConfiguration;
     readonly interactive: boolean;
     readonly onTagsChange: (tags: readonly Tag[]) => void;
@@ -40,6 +42,7 @@ export interface TagPickerState {
     readonly setActiveIndex: (index: number) => void;
     readonly openSuggestions: () => void;
     readonly closeSuggestions: () => void;
+    readonly toggleSuggestions: () => void;
     readonly selectOption: (option: TagPickerOption) => void;
     readonly removeTag: (tag: Tag) => void;
     readonly handleInputKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
@@ -49,7 +52,16 @@ const MAXIMUM_VISIBLE_SUGGESTIONS = 50;
 const SEARCH_DEBOUNCE_MILLISECONDS = 120;
 
 export function useTagPicker(options: UseTagPickerOptions): TagPickerState {
-    const { configuration, externalRevision, externalTags, interactive, onTagsChange, suggestions } = options;
+    const {
+        configuration,
+        externalRevision,
+        externalTags,
+        interactive,
+        onSearchQueryChange,
+        onTagsChange,
+        suggestions,
+        suggestionsLoading = false,
+    } = options;
     const [selectedTags, setSelectedTags] = React.useState<readonly Tag[]>(() => cloneTags(externalTags));
     const [query, setQueryValue] = React.useState("");
     const [customColor, setCustomColorValue] = React.useState(() => toColorInputValue(configuration.defaultTagColor));
@@ -58,7 +70,17 @@ export function useTagPicker(options: UseTagPickerOptions): TagPickerState {
     const [validationMessage, setValidationMessage] = React.useState<string | undefined>();
     const [announcement, setAnnouncement] = React.useState("");
     const debouncedQuery = useDebouncedValue(query, SEARCH_DEBOUNCE_MILLISECONDS);
-    const isSearchPending = query !== debouncedQuery;
+    const isSearchPending = query !== debouncedQuery || suggestionsLoading;
+
+    const requestSuggestions = React.useCallback(() => {
+        if (interactive) {
+            onSearchQueryChange?.(debouncedQuery);
+        }
+    }, [debouncedQuery, interactive, onSearchQueryChange]);
+
+    React.useEffect(() => {
+        requestSuggestions();
+    }, [requestSuggestions]);
 
     React.useEffect(() => {
         setSelectedTags(cloneTags(externalTags));
@@ -287,12 +309,27 @@ export function useTagPicker(options: UseTagPickerOptions): TagPickerState {
 
     const openSuggestions = React.useCallback(() => {
         setIsOpen(true);
-    }, []);
+        requestSuggestions();
+    }, [requestSuggestions]);
 
     const closeSuggestions = React.useCallback(() => {
         setIsOpen(false);
         setActiveIndexValue(-1);
     }, []);
+
+    const toggleSuggestions = React.useCallback(() => {
+        if (!interactive) {
+            return;
+        }
+
+        const nextOpen = !isOpen;
+        setIsOpen(nextOpen);
+        setActiveIndexValue(nextOpen && pickerOptions.length > 0 ? 0 : -1);
+
+        if (nextOpen) {
+            requestSuggestions();
+        }
+    }, [interactive, isOpen, pickerOptions.length, requestSuggestions]);
 
     const maximumReached = selectedTags.length >= configuration.maximumTags;
 
@@ -312,6 +349,7 @@ export function useTagPicker(options: UseTagPickerOptions): TagPickerState {
         setActiveIndex: setActiveIndexValue,
         openSuggestions,
         closeSuggestions,
+        toggleSuggestions,
         selectOption,
         removeTag,
         handleInputKeyDown,

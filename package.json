@@ -1,6 +1,6 @@
 {
   "name": "modern-tag-picker-pro",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An accessible React PCF tag picker for Dataverse multiline text columns.",
   "private": true,
   "license": "MIT",

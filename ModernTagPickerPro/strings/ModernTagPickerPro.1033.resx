@@ -5,13 +5,13 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="Control_DisplayName" xml:space="preserve"><value>Modern Tag Picker Pro</value></data>
-  <data name="Control_Description" xml:space="preserve"><value>An accessible tag picker backed by JSON in a multiline text column.</value></data>
+  <data name="Control_Description" xml:space="preserve"><value>An accessible tag picker with text or relational Dataverse storage.</value></data>
   <data name="Value_DisplayName" xml:space="preserve"><value>Tag value</value></data>
-  <data name="Value_Description" xml:space="preserve"><value>The multiline text column that stores selected tags as JSON.</value></data>
+  <data name="Value_Description" xml:space="preserve"><value>The multiline text column that stores selected tags as JSON in Text Mode and hosts the field control in Relational Mode.</value></data>
   <data name="SuggestionsJson_DisplayName" xml:space="preserve"><value>Suggestions JSON</value></data>
-  <data name="SuggestionsJson_Description" xml:space="preserve"><value>An optional JSON array of tag objects available as suggestions.</value></data>
+  <data name="SuggestionsJson_Description" xml:space="preserve"><value>An optional Text Mode JSON array of tag objects available as suggestions.</value></data>
   <data name="AllowCreate_DisplayName" xml:space="preserve"><value>Allow tag creation</value></data>
-  <data name="AllowCreate_Description" xml:space="preserve"><value>Allow users to create tags that are not in the suggestion list.</value></data>
+  <data name="AllowCreate_Description" xml:space="preserve"><value>Allow users to create a valid typed tag when there is no exact existing match.</value></data>
   <data name="AllowCustomColors_DisplayName" xml:space="preserve"><value>Allow custom colours</value></data>
   <data name="AllowCustomColors_Description" xml:space="preserve"><value>Show a colour picker when a user creates a tag.</value></data>
   <data name="DefaultTagColor_DisplayName" xml:space="preserve"><value>Default tag colour</value></data>
@@ -28,4 +28,12 @@
   <data name="ShowTagCount_Description" xml:space="preserve"><value>Show the number of selected tags and the configured maximum.</value></data>
   <data name="AriaLabel_DisplayName" xml:space="preserve"><value>Accessible label</value></data>
   <data name="AriaLabel_Description" xml:space="preserve"><value>The label announced by assistive technology for the tag picker.</value></data>
+  <data name="UseRelationalStorage_DisplayName" xml:space="preserve"><value>Use relational storage</value></data>
+  <data name="UseRelationalStorage_Description" xml:space="preserve"><value>Use Dataverse Tag and Assignment tables through the Web API instead of storing tags in the bound text column.</value></data>
+  <data name="EntityId_DisplayName" xml:space="preserve"><value>Current record ID</value></data>
+  <data name="EntityId_Description" xml:space="preserve"><value>Bind this input to the current form record's primary ID column when relational storage is enabled.</value></data>
+  <data name="EntityName_DisplayName" xml:space="preserve"><value>Current table logical name</value></data>
+  <data name="EntityName_Description" xml:space="preserve"><value>Bind or set the target Dataverse table logical name used to validate the relational configuration.</value></data>
+  <data name="RelationalConfigJson_DisplayName" xml:space="preserve"><value>Relational configuration JSON</value></data>
+  <data name="RelationalConfigJson_Description" xml:space="preserve"><value>JSON containing the logical and entity-set names for the Tag table and target-specific Assignment table.</value></data>
 </root>

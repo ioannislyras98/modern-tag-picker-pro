@@ -16,6 +16,8 @@ export interface ModernTagPickerProps {
     readonly externalRevision: number;
     readonly suggestions: readonly Tag[];
     readonly suggestionsMessage?: string;
+    readonly suggestionsLoading?: boolean;
+    readonly onSearchQueryChange?: (query: string) => void;
     readonly configuration: TagPickerConfiguration;
     readonly readOnly: boolean;
     readonly disabled: boolean;
@@ -33,6 +35,8 @@ export const ModernTagPicker = React.memo(function ModernTagPicker(
         externalTags: props.masked ? [] : props.parseResult.tags,
         externalRevision: props.externalRevision,
         suggestions: props.suggestions,
+        suggestionsLoading: props.suggestionsLoading ?? false,
+        onSearchQueryChange: props.onSearchQueryChange,
         configuration: props.configuration,
         interactive,
         onTagsChange: props.onTagsChange,
@@ -49,10 +53,11 @@ export const ModernTagPicker = React.memo(function ModernTagPicker(
     const maximumMessage = picker.maximumReached
         ? `Maximum of ${props.configuration.maximumTags} tags reached. Remove a tag to add another.`
         : undefined;
-    const describedById = [
+    const describedByValue = [
         picker.validationMessage === undefined ? undefined : validationId,
         props.parseResult.isValid ? undefined : storageValidationId,
-    ].filter((id): id is string => id !== undefined).join(" ") || undefined;
+    ].filter((id): id is string => id !== undefined).join(" ");
+    const describedById = describedByValue.length > 0 ? describedByValue : undefined;
     const rootClassName = [
         "modern-tag-picker-pro",
         interactive ? "modern-tag-picker-pro--editable" : "modern-tag-picker-pro--read-only",
@@ -94,6 +99,7 @@ export const ModernTagPicker = React.memo(function ModernTagPicker(
             role="group"
             aria-label={props.configuration.ariaLabel}
             aria-disabled={props.disabled || props.readOnly}
+            aria-busy={props.suggestionsLoading === true ? true : undefined}
         >
             <div className="modern-tag-picker-pro__surface">
                 {picker.selectedTags.length > 0 ? (
@@ -127,6 +133,7 @@ export const ModernTagPicker = React.memo(function ModernTagPicker(
                             activeOptionId={activeOptionId}
                             describedById={describedById}
                             expanded={suggestionsVisible}
+                            suggestionsOpen={picker.isOpen}
                             invalid={picker.validationMessage !== undefined || !props.parseResult.isValid}
                             allowCustomColors={
                                 props.configuration.allowCreate && props.configuration.allowCustomColors
@@ -137,6 +144,7 @@ export const ModernTagPicker = React.memo(function ModernTagPicker(
                             onKeyDown={picker.handleInputKeyDown}
                             onFocus={picker.openSuggestions}
                             onBlur={picker.closeSuggestions}
+                            onToggleSuggestions={picker.toggleSuggestions}
                         />
                         {suggestionsVisible ? (
                             <TagSuggestions

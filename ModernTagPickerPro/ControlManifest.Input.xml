@@ -3,7 +3,7 @@
   <control
     namespace="IoannisLyras.Controls"
     constructor="ModernTagPickerPro"
-    version="0.1.0"
+    version="0.2.0"
     display-name-key="Control_DisplayName"
     description-key="Control_Description"
     control-type="virtual">
@@ -19,6 +19,10 @@
     <property name="readOnly" display-name-key="ReadOnly_DisplayName" description-key="ReadOnly_Description" of-type="TwoOptions" usage="input" required="false" />
     <property name="showTagCount" display-name-key="ShowTagCount_DisplayName" description-key="ShowTagCount_Description" of-type="TwoOptions" usage="input" required="false" />
     <property name="ariaLabel" display-name-key="AriaLabel_DisplayName" description-key="AriaLabel_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="useRelationalStorage" display-name-key="UseRelationalStorage_DisplayName" description-key="UseRelationalStorage_Description" of-type="TwoOptions" usage="input" required="false" />
+    <property name="entityId" display-name-key="EntityId_DisplayName" description-key="EntityId_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="entityName" display-name-key="EntityName_DisplayName" description-key="EntityName_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="relationalConfigJson" display-name-key="RelationalConfigJson_DisplayName" description-key="RelationalConfigJson_Description" of-type="Multiple" usage="input" required="false" />
     <resources>
       <code path="index.ts" order="1" />
       <css path="styles/ModernTagPicker.css" order="1" />
@@ -26,5 +30,8 @@
       <platform-library name="React" version="16.14.0" />
       <platform-library name="Fluent" version="9.68.0" />
     </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="false" />
+    </feature-usage>
   </control>
 </manifest>

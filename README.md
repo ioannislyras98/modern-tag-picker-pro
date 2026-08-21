@@ -1,63 +1,70 @@
 # Modern Tag Picker Pro
 
-Modern Tag Picker Pro is an accessible React Power Apps Component Framework (PCF) field control for model-driven Power Apps. It turns a Dataverse multiline text column into a compact tag/chip picker while keeping the MVP self-contained: selected tags are stored as JSON in the bound column and suggestions are supplied through control configuration.
+Modern Tag Picker Pro is an accessible React Power Apps Component Framework (PCF) field control for model-driven Power Apps. It provides the Azure DevOps-style tag interaction people expect: selected chips with an X remove action, a searchable dropdown of existing tags, and optional creation from typed text.
 
-The current implementation is **Text Mode MVP**. Relational Dataverse tables and `context.webAPI` integration are deliberately outside this milestone; see the [roadmap](docs/ROADMAP.md).
+The control supports two explicit storage modes:
+
+- **Text Mode** stores a JSON tag array in the bound Dataverse Multiline Text column and can use configuration-supplied suggestions.
+- **Relational Mode** reads a shared Dataverse Tag table and creates/deletes rows in a target-specific Assignment table through `context.webAPI`.
+
+Text Mode remains the default and backward-compatible mode. Relational Mode is implemented in source, but hosted Dataverse acceptance is still a required manual release gate.
 
 ## Features
 
-- Displays selected tags as wrapping Fluent UI-style chips with readable foreground colours.
-- Filters configured suggestions case-insensitively and excludes selected tags.
-- Creates normalized tags when `allowCreate` is enabled.
-- Optionally lets the user choose a colour for a **newly created tag**; it does not recolour existing or suggested tags.
+- Displays selected tags as wrapping chips with readable foreground colours.
+- Opens an accessible dropdown, filters suggestions/search results case-insensitively, and excludes selected tags.
+- Selects existing tags with the mouse or Arrow keys plus Enter.
+- Creates normalized tags from typed text when `allowCreate=true`.
+- Removes a selected tag with its X button; in Relational Mode this deletes only the assignment, never the shared catalog tag.
+- Optionally lets the user choose a colour for a newly created tag.
 - Prevents empty names, case-insensitive duplicates, overlong names, and selections beyond the configured limit.
-- Supports mouse and keyboard interaction: Arrow keys, Enter, Escape, Backspace, and normal Tab order.
-- Supplies combobox/listbox semantics, focus indicators, accessible remove labels, and live add/remove announcements.
+- Supports Escape, empty-input Backspace, normal Tab order, combobox/listbox semantics, focus indicators, tag-specific remove labels, and live announcements.
 - Respects the Dataverse disabled state and the maker-configured `readOnly` property.
-- Safely handles null, empty, JSON, legacy comma-separated, and malformed stored values.
-- Preserves an untouched legacy or malformed bound value; no migration or replacement is emitted merely because the control rendered it.
+- Preserves untouched legacy or malformed Text Mode values instead of rewriting them during render.
 
-## Storage format
+## Storage modes
+
+### Text Mode
 
 The bound multiline text column contains a JSON array:
 
 ```json
 [
-  {
-    "name": "Urgent",
-    "color": "#D13438"
-  },
-  {
-    "name": "Finance",
-    "color": "#0078D4"
-  }
+  { "name": "Urgent", "color": "#D13438" },
+  { "id": "finance", "name": "Finance", "color": "#0078D4" }
 ]
 ```
 
-`name` is required. `id` and `color` are optional. User text is rendered as text, never injected as HTML.
+`name` is required. `id` and `color` are optional. Legacy comma-separated values such as `Urgent, Finance, Review` remain compatible: the exact raw value is retained until the user makes a tag change, when it is deliberately migrated to JSON. A malformed JSON-looking value produces an error and remains unchanged until explicit recovery.
 
-Legacy comma-separated values such as `Urgent, Finance, Review` are displayed for compatibility. The original raw string remains unchanged until the user makes a tag change, at which point the value is deliberately migrated to JSON. Malformed JSON produces a validation state and is likewise preserved until the user explicitly replaces/corrects it. Details are in [Configuration](docs/CONFIGURATION.md#stored-value-compatibility).
+### Relational Mode
 
-## Architecture
-
-The PCF lifecycle adapter translates manifest inputs into an immutable React configuration and exposes changed JSON through `getOutputs`. UI state and keyboard interaction live in React components/hooks; parsing and serialization are isolated behind the Text Mode repository/service boundary; normalization, validation, duplicate detection, colour handling, and suggestion filtering remain framework-independent and unit-testable.
+Relational Mode uses:
 
 ```text
-Dataverse multiline column
-        ⇅ PCF lifecycle adapter
-Text repository / serialization service
-        ⇅ immutable tag state
-React picker, chips, input, suggestions, validation
+Target record (for example new_workitem)
+        |
+        | 1:N
+        v
+Target-specific assignment (for example il_workitemtagassignment)
+        |
+        | N:1
+        v
+Shared tag catalog (il_tag)
 ```
 
-No Web API request is made in Text Mode. See [Architecture](docs/ARCHITECTURE.md) for lifecycle and preservation details.
+The canonical example schema, relationships, alternate keys, security privileges, JSON configuration, and migration procedure are in [Dataverse Relational Setup](docs/DATAVERSE_RELATIONAL_SETUP.md).
+
+Relational add/remove operations are immediate Web API writes. They are not rolled back when a user later cancels or closes the form. A saved record ID is required before tags can be changed.
+
+Migration is never automatic. When a saved record has valid Text Mode tags and no relational assignments, the control offers an explicit **Migrate N tags** action. It creates catalog/assignment rows sequentially and preserves the original `value` for rollback. Bulk/environment migration still requires a reviewed process.
 
 ## Prerequisites
 
 - Node.js 22 LTS and npm.
 - [Microsoft Power Platform CLI](https://learn.microsoft.com/power-platform/developer/cli/introduction) (`pac`) for authentication, solution import, or environment deployment.
-- A Power Apps environment with Dataverse and permission to import solutions/customize forms.
-- For local solution packaging: a current .NET SDK or MSBuild with the Power Platform solution build targets restored by NuGet.
+- A Power Apps environment with Dataverse and permission to import solutions and customize forms.
+- For local solution packaging, a current .NET SDK or MSBuild with the Power Platform solution build targets restored by NuGet.
 
 ## Get started
 
@@ -69,7 +76,9 @@ npm run build
 npm start
 ```
 
-`npm start` opens the PCF test harness. The harness is useful for interaction testing, but final validation must be performed on a model-driven form because host disabled/read-only behavior is supplied by Power Apps.
+`npm start` opens the PCF test harness at `http://localhost:8181`. It is useful for Text Mode rendering and interaction tests. It cannot reproduce a saved Dataverse record, `context.webAPI`, table security, or relationship behavior, so Relational Mode and final host lifecycle behavior must be tested on a model-driven form.
+
+If the harness shows **Legacy comma-separated tags**, its `value` input contains plain text such as `TEST`; use a valid JSON array to remove the warning. If it shows **Suggestions JSON is malformed**, set `suggestionsJson` to a valid JSON array such as `[{"name":"Urgent","color":"#D13438"}]` or to an empty value. If no X/input is visible, set `readOnly=false` and ensure the harness disabled state is off.
 
 ### Development commands
 
@@ -89,53 +98,59 @@ See [Development](docs/DEVELOPMENT.md) for the full verification and solution-bu
 
 ## Dataverse setup
 
-1. Import an unmanaged package for development or a managed package for a downstream/test environment.
-2. Create or select a **Multiline Text** column. A maximum length of **100,000 characters** is recommended for this control; it leaves generous room for the bounded MVP data plus JSON overhead without defaulting to the platform maximum.
-3. Add the column to a model-driven main form.
-4. Add **Modern Tag Picker Pro** as the column component and bind `value` to that column.
-5. Configure the input properties, then save and publish the form.
-6. Test create/select/remove behavior and test both a disabled/read-only record and `readOnly=true`.
+For Text Mode:
 
-Authenticated CLI import and maker-portal instructions are in [Dataverse setup](docs/DATAVERSE_SETUP.md).
+1. Import the solution package.
+2. Create or select a Multiline Text column; 100,000 characters is the recommended maximum for the configured limits.
+3. Add it to a model-driven main form and attach **Modern Tag Picker Pro**.
+4. Bind `value` to that column, leave `useRelationalStorage=false`, configure optional inputs, save, and publish.
+
+For Relational Mode:
+
+1. Create `il_tag` and a target-specific assignment table with the documented relationships and active alternate keys.
+2. Grant the minimum security-role privileges.
+3. Bind `entityId` directly to the target table's primary key, set/bind `entityName` to its logical name, and supply `relationalConfigJson`.
+4. Set `useRelationalStorage=true`, save, and publish.
+5. Test only on saved records and verify the immediate-write/cancel behavior.
+
+See [Dataverse Setup](docs/DATAVERSE_SETUP.md) and [Dataverse Relational Setup](docs/DATAVERSE_RELATIONAL_SETUP.md).
 
 ## Configuration
 
 | Property | Type / usage | Default | Description |
 | --- | --- | --- | --- |
-| `value` | Multiple / bound | — | JSON tag array stored in the multiline text column. |
-| `suggestionsJson` | Multiple / input | empty | Optional JSON array of suggestion objects. |
-| `allowCreate` | TwoOptions / input | `true` | Allows a valid typed value to become a new tag. |
+| `value` | Multiple / bound | empty | Text Mode JSON in a Multiline Text column; unchanged in Relational Mode. |
+| `suggestionsJson` | Multiple / input | empty | Text Mode suggestion objects. |
+| `allowCreate` | TwoOptions / input | `true` | Allows creation when there is no exact existing match. |
 | `allowCustomColors` | TwoOptions / input | `false` | Shows a colour chooser for newly created tags only. |
-| `defaultTagColor` | SingleLine.Text / input | `#0F6CBD` | Fallback chip colour; accepts CSS hex notation. |
-| `maximumTags` | Whole.None / input | `20` | Maximum selected tags; normalized to `1`–`100`. |
-| `maximumTagLength` | Whole.None / input | `50` | Maximum characters per tag; normalized to `1`–`250`. |
+| `defaultTagColor` | SingleLine.Text / input | `#0F6CBD` | Fallback chip colour; accepts opaque CSS hex notation. |
+| `maximumTags` | Whole.None / input | `20` | Maximum selected tags; normalized to `1`-`100`. |
+| `maximumTagLength` | Whole.None / input | `50` | Maximum characters per name; normalized to `1`-`250`. |
 | `placeholder` | SingleLine.Text / input | `Add a tag` | Input placeholder. |
 | `readOnly` | TwoOptions / input | `false` | Additional maker-controlled read-only state. |
 | `showTagCount` | TwoOptions / input | `true` | Displays the selected count and configured limit. |
 | `ariaLabel` | SingleLine.Text / input | `Tags` | Accessible name for the picker. |
+| `useRelationalStorage` | TwoOptions / input | `false` | Selects the Web API-backed relational repository. |
+| `entityId` | SingleLine.Text / input | empty | Current saved record GUID for Relational Mode. |
+| `entityName` | SingleLine.Text / input | empty | Current target table logical name. |
+| `relationalConfigJson` | Multiple / input | empty | Required table, entity-set, column, lookup, and navigation names. |
 
-See [Configuration](docs/CONFIGURATION.md) for examples, property interactions, and validation behavior.
+See [Configuration](docs/CONFIGURATION.md) for the exact relational JSON contract and property interactions.
 
-## Current limitations
+## Important boundaries
 
-- Text Mode uses one bound column; it does not provide normalized relational records, Dataverse-level uniqueness, assignment auditing, or server-side search.
-- Suggestions are static configuration JSON and are filtered in the client.
-- Custom colours apply only while creating a new tag when enabled; there is no edit-colour action for an existing tag.
-- Recent tags, usage ranking, bulk paste, custom delimiters, and richer theming are future work.
-- The MVP targets model-driven forms. `context.webAPI` is not used or assumed to be available.
-- Text Mode parsing and configured suggestions are synchronous, so the MVP has no observable data-loading interval; asynchronous loading behavior belongs to a future repository.
+- Storage mode is explicit. A Relational Mode configuration, API, offline, permission, or unsaved-record error does not silently write to the Text Mode column.
+- `suggestionsJson` is a Text Mode source; Relational Mode searches active catalog rows.
+- There is no automatic JSON-to-relational migration or dual write; the guarded per-record migration action requires an explicit click and preserves `value`.
+- Relational operations complete independently of the form's Save/Cancel transaction.
+- Tag renaming, recolouring existing catalog entries, bulk paste, and automated environment deployment are not included.
+- Relational Mode requires hosted model-driven acceptance before production deployment.
 
-## Roadmap
-
-- **Phase 1 — Text Mode MVP:** accessible picker, JSON storage, static suggestions, validation, read-only support, and safe legacy/malformed handling.
-- **Phase 2 — Advanced Text Mode:** recent/ranked tags, bulk paste, configurable delimiters, and richer validation/theme behavior.
-- **Phase 3 — Relational Mode:** Dataverse Tag/Assignment data, server-side search, associations, and security-aware creation through a host-capability-aware repository.
-
-See the detailed [roadmap](docs/ROADMAP.md).
+See the detailed [Architecture](docs/ARCHITECTURE.md) and [Roadmap](docs/ROADMAP.md).
 
 ## Contributing and security
 
-Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md). Please report suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
+Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md). Report suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## License
 

@@ -26,6 +26,7 @@ export const TagSuggestions = React.memo(function TagSuggestions(
                         tabIndex={-1}
                         aria-selected={isActive}
                         className={`modern-tag-picker-pro__suggestion${isActive ? " modern-tag-picker-pro__suggestion--active" : ""}`}
+                        onPointerDown={(event) => event.preventDefault()}
                         onMouseDown={(event) => event.preventDefault()}
                         onMouseEnter={() => props.onActiveIndexChange(index)}
                         onClick={() => props.onSelect(option)}

@@ -24,7 +24,7 @@ export const TagChip = React.memo(function TagChip(props: TagChipProps): React.R
                     aria-label={`Remove ${tag.name}`}
                     onClick={() => onRemove(tag)}
                 >
-                    <span aria-hidden="true">×</span>
+                    <span className="modern-tag-picker-pro__chip-remove-glyph" aria-hidden="true">&times;</span>
                 </button>
             ) : null}
         </span>

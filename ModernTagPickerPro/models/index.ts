@@ -19,3 +19,15 @@ export type {
     TagParseStatus,
     TagParsingOptions,
 } from "./TagParseResult";
+export type {
+    InvalidRelationalTagConfigurationResult,
+    RelationalAssignmentTableConfiguration,
+    RelationalRecordConfiguration,
+    RelationalTagConfiguration,
+    RelationalTagConfigurationError,
+    RelationalTagConfigurationErrorCode,
+    RelationalTagConfigurationParseResult,
+    RelationalTagTableConfiguration,
+    ValidRelationalTagConfigurationResult,
+} from "./RelationalTagConfiguration";
+export type { TagSelection } from "./TagSelection";

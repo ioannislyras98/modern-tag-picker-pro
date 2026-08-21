@@ -7,6 +7,7 @@ export {
     resolveTagColor,
 } from "./colorValidation";
 export { deduplicateTags, findDuplicateTag, isDuplicateTag } from "./duplicateDetection";
+export { escapeODataStringLiteral, normalizeDataverseGuid } from "./dataverseIdentifiers";
 export { filterTagSuggestions, hasExactSuggestionMatch } from "./suggestionFiltering";
 export {
     areTagNamesEqual,

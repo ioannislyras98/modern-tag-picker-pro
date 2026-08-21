@@ -70,7 +70,9 @@ Also set `suggestionsJson` to a small JSON array and exercise:
 - legacy display followed by user-triggered JSON migration; and
 - maker `readOnly` behavior.
 
-The harness cannot fully reproduce the model-driven host. Validate `context.mode.isControlDisabled`, form save/reload, responsive width, and screen-reader behavior in a Dataverse development environment before release.
+The harness warning **Legacy comma-separated tags are displayed** is expected when `value` is plain text such as `TEST`; replace it with `[{"name":"TEST"}]` to test canonical JSON. **Suggestions JSON is malformed** means the harness property is not a JSON array; use `[{"name":"Urgent"}]` or clear it. If the text input and X buttons are absent, set `readOnly=false` and ensure the harness disabled state is off.
+
+The harness cannot supply a saved Dataverse record, real relationship metadata, security privileges, or production `context.webAPI` behavior. It can render Relational Mode's missing-capability/configuration states, but it cannot be the relational acceptance environment. Validate `entityId`/`entityName` binding, search, create, assignment-only delete, alternate keys, permission failures, immediate writes after form Cancel, `context.mode.isControlDisabled`, responsive width, and screen-reader behavior in an authenticated model-driven development environment.
 
 ## Testing principles
 
@@ -83,7 +85,11 @@ Prefer behavior-focused tests for pure business logic and interaction contracts.
 - case-insensitive duplicate detection;
 - invalid colour fallback and readable foreground choice;
 - suggestion filtering, exclusion, exact-match priority, and stable source order; and
-- create/select/remove/read-only keyboard flows.
+- create/select/remove/read-only keyboard flows;
+- strict relational configuration and identifier validation;
+- assignment/tag Web API mapping, OData escaping, active-tag filtering, and error states;
+- saved-record and explicit no-fallback behavior; and
+- assignment-only deletion and stale asynchronous response protection.
 
 Do not add tests that merely duplicate TypeScript or implementation details.
 
@@ -114,7 +120,8 @@ Before opening a pull request:
 1. Run typecheck, lint, tests, and the production build.
 2. Run the harness for any interaction change.
 3. Validate in a model-driven app for lifecycle/host changes.
-4. Update configuration and architecture docs for contract changes.
-5. Confirm no credentials, environment data, or generated build output entered the diff.
+4. For relational changes, validate against the schema and hosted checklist in [Dataverse Relational Setup](DATAVERSE_RELATIONAL_SETUP.md).
+5. Update configuration and architecture docs for contract changes.
+6. Confirm no credentials, environment data, or generated build output entered the diff.
 
 GitHub Actions repeats install, lint, tests, and the production build on pull requests and pushes to `main`.
