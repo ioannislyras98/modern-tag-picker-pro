@@ -1,0 +1,64 @@
+name: Feature request
+description: Propose a focused improvement or new capability.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem first. Relational Dataverse storage is future roadmap work and should include host-capability and security considerations.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight checks
+      options:
+        - label: I searched existing issues and the roadmap.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is affected, and what task is difficult or impossible today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe observable behavior rather than only an implementation.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Likely scope
+      options:
+        - Text Mode
+        - Accessibility or keyboard behavior
+        - Configuration or maker experience
+        - Relational Mode (future)
+        - Tooling, tests, or documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Accessibility and compatibility considerations
+      description: Note keyboard, screen reader, localization, host, or backward-compatibility implications.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add sanitized examples or mockups; do not include tenant/customer data.

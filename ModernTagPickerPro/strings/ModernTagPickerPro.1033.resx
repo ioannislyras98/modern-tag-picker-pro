@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Control_DisplayName" xml:space="preserve"><value>Modern Tag Picker Pro</value></data>
+  <data name="Control_Description" xml:space="preserve"><value>An accessible tag picker backed by JSON in a multiline text column.</value></data>
+  <data name="Value_DisplayName" xml:space="preserve"><value>Tag value</value></data>
+  <data name="Value_Description" xml:space="preserve"><value>The multiline text column that stores selected tags as JSON.</value></data>
+  <data name="SuggestionsJson_DisplayName" xml:space="preserve"><value>Suggestions JSON</value></data>
+  <data name="SuggestionsJson_Description" xml:space="preserve"><value>An optional JSON array of tag objects available as suggestions.</value></data>
+  <data name="AllowCreate_DisplayName" xml:space="preserve"><value>Allow tag creation</value></data>
+  <data name="AllowCreate_Description" xml:space="preserve"><value>Allow users to create tags that are not in the suggestion list.</value></data>
+  <data name="AllowCustomColors_DisplayName" xml:space="preserve"><value>Allow custom colours</value></data>
+  <data name="AllowCustomColors_Description" xml:space="preserve"><value>Show a colour picker when a user creates a tag.</value></data>
+  <data name="DefaultTagColor_DisplayName" xml:space="preserve"><value>Default tag colour</value></data>
+  <data name="DefaultTagColor_Description" xml:space="preserve"><value>A CSS hexadecimal colour such as #0F6CBD.</value></data>
+  <data name="MaximumTags_DisplayName" xml:space="preserve"><value>Maximum tags</value></data>
+  <data name="MaximumTags_Description" xml:space="preserve"><value>The maximum number of tags that can be selected.</value></data>
+  <data name="MaximumTagLength_DisplayName" xml:space="preserve"><value>Maximum tag length</value></data>
+  <data name="MaximumTagLength_Description" xml:space="preserve"><value>The maximum number of Unicode characters in a tag name.</value></data>
+  <data name="Placeholder_DisplayName" xml:space="preserve"><value>Placeholder</value></data>
+  <data name="Placeholder_Description" xml:space="preserve"><value>Placeholder text shown in the tag input.</value></data>
+  <data name="ReadOnly_DisplayName" xml:space="preserve"><value>Read only</value></data>
+  <data name="ReadOnly_Description" xml:space="preserve"><value>Prevent tag changes in addition to the host form state.</value></data>
+  <data name="ShowTagCount_DisplayName" xml:space="preserve"><value>Show tag count</value></data>
+  <data name="ShowTagCount_Description" xml:space="preserve"><value>Show the number of selected tags and the configured maximum.</value></data>
+  <data name="AriaLabel_DisplayName" xml:space="preserve"><value>Accessible label</value></data>
+  <data name="AriaLabel_Description" xml:space="preserve"><value>The label announced by assistive technology for the tag picker.</value></data>
+</root>

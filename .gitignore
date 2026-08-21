@@ -1,0 +1,32 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.npm-cache
+npm-debug.log*
+
+# generated directory
+**/generated
+
+# output directory
+/out
+/coverage
+
+# msbuild output directories
+/bin
+/obj
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# Visual Studio cache/options directory
+/.vs
+
+# local Power Platform and environment configuration
+.env
+.env.*
+*.authProfile.json
+authProfiles.json
+
+# macos
+.DS_Store

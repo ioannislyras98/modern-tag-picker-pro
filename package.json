@@ -1,0 +1,46 @@
+{
+  "name": "modern-tag-picker-pro",
+  "version": "0.1.0",
+  "description": "An accessible React PCF tag picker for Dataverse multiline text columns.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "pcf-scripts build",
+    "build:production": "pcf-scripts build --buildMode production",
+    "clean": "pcf-scripts clean",
+    "prelint": "pcf-scripts refreshTypes",
+    "lint": "pcf-scripts lint",
+    "prelint:fix": "pcf-scripts refreshTypes",
+    "lint:fix": "pcf-scripts lint fix",
+    "rebuild": "pcf-scripts rebuild",
+    "start": "pcf-scripts start",
+    "start:watch": "pcf-scripts start watch",
+    "refreshTypes": "pcf-scripts refreshTypes",
+    "pretest": "pcf-scripts refreshTypes",
+    "test": "vitest run",
+    "pretest:watch": "pcf-scripts refreshTypes",
+    "test:watch": "vitest",
+    "pretypecheck": "pcf-scripts refreshTypes",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "16.14.0",
+    "@fluentui/react-components": "9.68.0",
+    "react-dom": "16.14.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.1",
+    "@microsoft/eslint-plugin-power-apps": "^0.2.51",
+    "@types/powerapps-component-framework": "^1.3.16",
+    "@types/react": "^16.14.60",
+    "@types/react-dom": "^16.9.24",
+    "eslint-plugin-promise": "^7.1.0",
+    "eslint-plugin-react": "^7.37.2",
+    "globals": "^15.15.0",
+    "pcf-scripts": "^1",
+    "pcf-start": "^1",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.44.0",
+    "vitest": "^3.2.4"
+  }
+}

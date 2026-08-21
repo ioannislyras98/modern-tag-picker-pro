@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control
+    namespace="IoannisLyras.Controls"
+    constructor="ModernTagPickerPro"
+    version="0.1.0"
+    display-name-key="Control_DisplayName"
+    description-key="Control_Description"
+    control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="value" display-name-key="Value_DisplayName" description-key="Value_Description" of-type="Multiple" usage="bound" required="true" />
+    <property name="suggestionsJson" display-name-key="SuggestionsJson_DisplayName" description-key="SuggestionsJson_Description" of-type="Multiple" usage="input" required="false" />
+    <property name="allowCreate" display-name-key="AllowCreate_DisplayName" description-key="AllowCreate_Description" of-type="TwoOptions" usage="input" required="false" />
+    <property name="allowCustomColors" display-name-key="AllowCustomColors_DisplayName" description-key="AllowCustomColors_Description" of-type="TwoOptions" usage="input" required="false" />
+    <property name="defaultTagColor" display-name-key="DefaultTagColor_DisplayName" description-key="DefaultTagColor_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="maximumTags" display-name-key="MaximumTags_DisplayName" description-key="MaximumTags_Description" of-type="Whole.None" usage="input" required="false" />
+    <property name="maximumTagLength" display-name-key="MaximumTagLength_DisplayName" description-key="MaximumTagLength_Description" of-type="Whole.None" usage="input" required="false" />
+    <property name="placeholder" display-name-key="Placeholder_DisplayName" description-key="Placeholder_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="readOnly" display-name-key="ReadOnly_DisplayName" description-key="ReadOnly_Description" of-type="TwoOptions" usage="input" required="false" />
+    <property name="showTagCount" display-name-key="ShowTagCount_DisplayName" description-key="ShowTagCount_Description" of-type="TwoOptions" usage="input" required="false" />
+    <property name="ariaLabel" display-name-key="AriaLabel_DisplayName" description-key="AriaLabel_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="styles/ModernTagPicker.css" order="1" />
+      <resx path="strings/ModernTagPickerPro.1033.resx" version="1.0.0" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.68.0" />
+    </resources>
+  </control>
+</manifest>

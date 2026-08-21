@@ -1,0 +1,86 @@
+name: Bug report
+description: Report reproducible incorrect behavior in Modern Tag Picker Pro.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Remove tenant data, credentials, record values, and sensitive environment details before submitting. Report security issues privately according to SECURITY.md.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight checks
+      options:
+        - label: I searched existing issues for this behavior.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Control solution version or commit SHA.
+      placeholder: 0.1.0 or commit SHA
+    validations:
+      required: true
+
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - Model-driven app
+        - PCF test harness
+        - Other supported PCF host
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Browser, device, form mode, and relevant configuration. Do not include an environment URL or tenant/customer data.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Configure ...
+        2. Focus ...
+        3. Press ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sanitized sample configuration/value
+      description: Optional minimal JSON with all business, personal, tenant, and record data replaced.
+      render: json
+
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Accessibility impact
+      description: Include input method, assistive technology, and keyboard focus details when relevant.
