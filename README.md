@@ -89,6 +89,11 @@ See [Development](docs/DEVELOPMENT.md) for the full verification and solution-bu
 
 ## Dataverse setup
 
+[Download the unmanaged solution 0.2.1.0](ModernTagPickerProSolution_0_2_1_0.zip) for a development environment. In Power Apps, select the target environment, open **Solutions → Import solution**, and choose the ZIP without extracting it. After import, add the control to a multiline text column on a model-driven form. Configure suggestions, save and publish the form, then verify that selected tags persist after reopening a test record.
+
+SHA-256: `022342442f342d5eedaafc7f18efdd3245148234c5ebf626c9acf45b19fcb9aa`
+
+
 1. Import an unmanaged package for development or a managed package for a downstream/test environment.
 2. Create or select a **Multiline Text** column. A maximum length of **100,000 characters** is recommended for this control; it leaves generous room for the bounded MVP data plus JSON overhead without defaulting to the platform maximum.
 3. Add the column to a model-driven main form.
